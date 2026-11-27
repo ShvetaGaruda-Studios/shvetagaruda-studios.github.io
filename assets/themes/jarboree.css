@@ -1,0 +1,57 @@
+/* Jarboree: a sunny critter fair. Cream paper, sunflower, tomato and mint, stitched tickets and bunting. */
+:root {
+  color-scheme: light dark;
+  --bg: #fff4dc;
+  --ink: #4a2e1f;
+  --muted: #7a5a45;
+  --link: #c7361f;
+  --paper: #fffaf0;
+  --stitch: #e0b98a;
+  --shadow: #e8cfa8;
+  --sun: #ffc93c;
+  --tomato: #f2543d;
+  --mint: #6ccb9a;
+  --sky: #9ad9f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2b1d14;
+    --ink: #fff1dc;
+    --muted: #d9bfa0;
+    --link: #ffb19f;
+    --paper: #3a281c;
+    --stitch: #8a6748;
+    --shadow: #1c120c;
+  }
+}
+body {
+  background:
+    repeating-linear-gradient(45deg, rgba(185, 120, 74, .05) 0 2px, transparent 2px 14px),
+    var(--bg);
+}
+/* bunting across the top of every page */
+body::before { content: ""; display: block; height: 26px;
+  background:
+    linear-gradient(135deg, var(--tomato) 25%, transparent 25%) 0 0 / 52px 26px repeat-x,
+    linear-gradient(225deg, var(--tomato) 25%, transparent 25%) 0 0 / 52px 26px repeat-x,
+    linear-gradient(135deg, var(--sun) 25%, transparent 25%) 26px 0 / 52px 26px repeat-x,
+    linear-gradient(225deg, var(--sun) 25%, transparent 25%) 26px 0 / 52px 26px repeat-x;
+  border-top: 3px solid #b9784a; }
+.brand { margin: 6px 0 4px; }
+.brand svg { display: none; }
+.wordmark { margin: 0; font-size: 44px; font-weight: 900; letter-spacing: .01em; line-height: 1.05;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; }
+.wordmark span:nth-child(4n+1) { color: var(--tomato); }
+.wordmark span:nth-child(4n+2) { color: #e39b00; }
+.wordmark span:nth-child(4n+3) { color: #2e9e6a; }
+.wordmark span:nth-child(4n+4) { color: #2f86c0; }
+h1, h2 { font-family: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; }
+h2 .num { display: inline-block; margin-right: 8px; padding: 0 10px; border-radius: 6px; background: var(--sun); color: #4a2e1f; font-size: 16px; }
+.promise { margin: 22px 0; padding: 16px 20px; font-size: 19px; font-weight: 700; background: var(--paper);
+  border: 2px dashed var(--mint); border-radius: 10px; box-shadow: 5px 5px 0 var(--shadow); }
+.glance li, .toc, section.part, .game-card { background: var(--paper); border: 2px dashed var(--stitch); border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--shadow); }
+.glance li { border-style: solid; border-left: 8px solid var(--sun); }
+.glance .yes { border-left-color: var(--tomato); }
+.toc a { color: var(--ink); }
+footer { border-top: 3px dotted var(--stitch); }

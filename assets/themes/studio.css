@@ -1,0 +1,23 @@
+/* ShvetaGaruda Studios home page: neutral and quiet, so each game card can show its own colours. */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7fb;
+  --ink: #1d2140;
+  --muted: #5a5f7d;
+  --link: #3346c4;
+  --card: #ffffff;
+  --line: #e1e3ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11131f; --ink: #eef0ff; --muted: #a8adc9; --link: #9fb0ff; --card: #1b1e2e; --line: #2c3047; }
+}
+.brand { margin: 8px 0 2px; }
+.brand svg { display: none; }
+.wordmark { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: .02em; }
+.game-card, section.part { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.game-card { border-top: 6px solid var(--line); }
+.game-card.orbitots { border-top-color: #3a2a85; }
+.game-card.jarboree { border-top-color: #ffc93c; }
+.game-card h2 { margin-bottom: 6px; }
+.status { display: inline-block; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
+footer { border-top: 1px solid var(--line); }

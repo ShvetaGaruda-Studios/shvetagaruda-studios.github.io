@@ -1,0 +1,25 @@
+{
+  "slug": "jarboree",
+  "name": "Jarboree",
+  "order": 2,
+  "platform": "Android",
+  "packageId": "com.jarboree.game",
+  "playUrl": "",
+  "kind": "sorting puzzle game",
+  "audience": "children aged about 4 to 10, and the grown-ups who play along",
+  "card": "Hop the critters into their jars until every jar holds one kind of friend. Endless, always solvable levels.",
+  "updated": "2026-11-27",
+  "stored": [
+    "levels, stars, rank, gift boxes, stickers, trophies, the critter friends met and the daily streak",
+    "the chosen theme",
+    "sound, music, vibration, calm mode and play-time reminder settings",
+    "an unfinished puzzle, so it can continue where it stopped"
+  ],
+  "saveLocation": "the app's private settings storage",
+  "reset": "\"Reset progress\" in the grown-ups area clears the game progress. It keeps the settings.",
+  "backup": true,
+  "permissions": [],
+  "ads": null,
+  "purchases": null,
+  "outsideLinks": "the game's Google Play page (to rate it) and this privacy policy"
+}

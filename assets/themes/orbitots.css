@@ -1,0 +1,42 @@
+/* Orbitots: a calm night sky. Deep indigo, comet cyan, star yellow, nebula pink. Always dark, like space. */
+:root {
+  color-scheme: dark;
+  --bg: #120c33;
+  --ink: #f1edff;
+  --muted: #b9b0dd;
+  --link: #5ce1e6;
+  --panel: rgba(255, 255, 255, .06);
+  --edge: rgba(183, 156, 255, .28);
+  --star: #ffd84d;
+  --pink: #ff7eb6;
+}
+body {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 72% 9%, #fff 60%, transparent 61%),
+    radial-gradient(1.2px 1.2px at 88% 42%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 33% 64%, #fff 60%, transparent 61%),
+    radial-gradient(1.4px 1.4px at 58% 83%, #fff 60%, transparent 61%),
+    radial-gradient(1px 1px at 6% 91%, #fff 60%, transparent 61%),
+    radial-gradient(circle at 15% 100%, rgba(255, 126, 182, .22), transparent 40%),
+    radial-gradient(circle at 95% 0%, rgba(92, 225, 230, .18), transparent 38%),
+    linear-gradient(180deg, #120c33 0%, #221a5c 60%, #3a2a85 100%) fixed;
+  background-size: 420px 420px, 380px 380px, 460px 460px, 340px 340px, 400px 400px, 360px 360px, 100% 100%, 100% 100%, 100% 100%;
+}
+.brand { display: flex; align-items: center; gap: 12px; margin: 8px 0 6px; }
+.brand svg { flex: none; }
+.wordmark { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 0 18px rgba(92, 225, 230, .55); }
+h1, h2 { color: #fff; }
+h2 { display: flex; align-items: baseline; gap: 10px; }
+h2 .num { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(92, 225, 230, .16); border: 1px solid rgba(92, 225, 230, .5); color: var(--link); font-size: 15px; }
+.promise { margin: 22px 0; padding: 16px 20px; border-radius: 20px; font-size: 19px; font-weight: 700;
+  background: rgba(124, 242, 176, .12); border: 1px solid rgba(124, 242, 176, .55); color: #c9ffe2; }
+.glance li, .toc, section.part, .game-card { background: var(--panel); border: 1px solid var(--edge); border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(5, 2, 25, .35), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.glance li { border-radius: 999px; padding: 10px 18px; }
+.glance .yes { border-color: rgba(255, 216, 77, .6); }
+.toc a { color: var(--ink); }
+footer { border-top: 1px dashed var(--edge); }
+@media (max-width: 560px) { .glance li { border-radius: 20px; padding: 10px 16px; } }

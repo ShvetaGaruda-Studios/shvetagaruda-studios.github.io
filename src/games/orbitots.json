@@ -1,0 +1,27 @@
+{
+  "slug": "orbitots",
+  "name": "Orbitots",
+  "order": 1,
+  "platform": "Android",
+  "packageId": "com.orbitots.game",
+  "playUrl": "",
+  "kind": "space ring puzzle game",
+  "audience": "children aged about 4 to 10, and the grown-ups who play along",
+  "card": "Spin the orbit rings and fly tiny astronauts home. 200 calm puzzles across 10 space zones, plus two arcade games.",
+  "updated": "2026-11-27",
+  "stored": [
+    "levels, stars, rescued tots, stickers, badges, rank, Stardust (the in-game coin) and the daily streak",
+    "the astronaut's look (the chosen tot, helmet, suit, backdrop and ring style) and the items earned in the Star Shop",
+    "sound, music, vibration, calm mode, play-time reminder and language settings",
+    "minutes played per day, used for the weekly chart in the grown-ups area",
+    "puzzles solved, hints used and arcade best scores",
+    "an unfinished puzzle, so it can continue where it stopped"
+  ],
+  "saveLocation": "one private file inside the app's own storage",
+  "reset": "\"Reset progress\" in the grown-ups area clears the game progress. It keeps the settings and the weekly play-time chart.",
+  "backup": true,
+  "permissions": [],
+  "ads": null,
+  "purchases": null,
+  "outsideLinks": "the game's Google Play page (to rate it) and this privacy policy"
+}

@@ -1,26 +1,53 @@
 # shvetagaruda-studios.github.io
 
-The ShvetaGaruda Studios website, served by GitHub Pages at **https://shvetagaruda-studios.github.io/**. Today it holds the games' privacy policies. It is plain HTML and CSS with no scripts, cookies, web fonts or third-party requests, so the site itself tracks no one.
+The ShvetaGaruda Studios website, served by GitHub Pages at **https://shvetagaruda-studios.github.io/**. It holds the studio home page and one privacy policy per game.
 
-| Page | File | Address |
-|---|---|---|
-| Home (games + contact) | `index.html` | https://shvetagaruda-studios.github.io/ |
-| Orbitots privacy policy | `orbitots/privacy/index.html` | https://shvetagaruda-studios.github.io/orbitots/privacy/ |
-| Jarboree privacy policy | `jarboree/privacy/index.html` | https://shvetagaruda-studios.github.io/jarboree/privacy/ |
+The site is plain HTML and CSS: no scripts, cookies, web fonts, analytics or third-party requests, so it tracks no one.
 
-Pages publishes the `main` branch automatically: commit, push, and the site updates within a minute or two.
+| Page | Address |
+|---|---|
+| Studio home | https://shvetagaruda-studios.github.io/ |
+| Orbitots privacy policy | https://shvetagaruda-studios.github.io/orbitots/privacy/ |
+| Jarboree privacy policy | https://shvetagaruda-studios.github.io/jarboree/privacy/ |
 
-## Adding a game
-1. Copy an existing `<game>/privacy/index.html` to `<newgame>/privacy/index.html` and rewrite it for what that game actually stores. Add the game to `index.html`.
-2. Set the game's `PRIVACY_URL` to `https://shvetagaruda-studios.github.io/<newgame>/privacy/`.
-3. Paste the same address into that app's Play Console: **App content → Privacy policy** and the store listing.
+Pages publishes the `main` branch as it is: commit, push, and the site updates within a minute or two.
 
-## fill-in.ps1
-It fills `{{DEVELOPER_NAME}}` and `{{SUPPORT_EMAIL}}` in new pages. With `-SiteUrl`, it also sets `PRIVACY_URL` in Orbitots (`Config.kt`) and Jarboree (`MenuScenes.kt`), using sibling folders named `..\Orbitots` and `..\Jarboree`.
-```powershell
-.\fill-in.ps1 -DeveloperName "Kakadiya Krishnaaditya Mahendrabhai" -SupportEmail "krishna.aditya.k.dev@gmail.com" -SiteUrl "https://shvetagaruda-studios.github.io/"
+## How it is built
+
+```
+src/studio.json          studio name, owner, contact email, AdMob publisher ID (empty = no ads anywhere)
+src/games/<slug>.json    the facts one game's policy states: what it stores, reset, backup, permissions, ads, purchases
+src/build.mjs            writes every page from those files (Node 22+, no packages)
+assets/base.css          shared layout
+assets/themes/<slug>.css one look per game (Orbitots: night sky; Jarboree: farm fair); studio.css for the home page
 ```
 
+The pages are **generated**: never edit `index.html` or `<slug>/privacy/index.html` by hand. Edit the JSON, then:
+
+```powershell
+node src/build.mjs
+```
+
+Commit the JSON and the regenerated HTML together. A GitHub check (`.github/workflows/check.yml`) rebuilds the site on every push and fails if the committed HTML doesn't match the data.
+
+Every policy has the same 14 numbered sections, in the same order, worded for that game. The legal structure is shared on purpose: it covers everything Google Play asks a privacy policy to say (who the developer is, what is collected and shared, security, retention and deletion, children, contact). Each game's page keeps its own content and its own visual theme.
+
+## Adding a game
+1. Add `src/games/<slug>.json` (copy an existing one, then rewrite every field for what this game really does; `order` sets its place on the home page).
+2. Add `assets/themes/<slug>.css`, and a `.game-card.<slug>` colour in `assets/themes/studio.css`.
+3. Run `node src/build.mjs`, check the page, then commit and push.
+4. In the game, set its privacy URL to `https://shvetagaruda-studios.github.io/<slug>/privacy/`, and link it from the grown-ups area (behind the parental gate).
+5. Paste the same address into that app's Play Console: **Policy and programs → App content → Privacy policy**.
+
+This works the same for a game made in Unity, Flutter or React Native: the page describes what the app does, not how it was built.
+
+## When a game adds ads (AdMob)
+1. In `src/games/<slug>.json`, set `"ads": { "network": "Google AdMob" }`. The generator then adds the full advertising text (child-directed requests, no personalized ads, no advertising ID, Families-certified sources only), adds the Internet permission, and changes the at-a-glance facts.
+2. In `src/studio.json`, set `"admobPublisherId": "pub-…"`. The generator writes `app-ads.txt` at the site root, where AdMob looks for it.
+3. Rebuild, commit and push **before** releasing the version with ads, and update the Play Data safety form and the "Contains ads" declaration at the same time.
+
+The full checklist for the app side is in the studio-tools repo: `docs/ADMOB.md`.
+
 ## Keeping it right
-- If a game starts saving, sending or sharing anything new, update its page **and** the Play Data safety form before releasing that version, and change the "Last updated" date.
-- `Orbitots/docs/PRIVACY_POLICY.md` and `Jarboree/docs/PRIVACY_POLICY.md` in the game repos hold the same text. Edit them together with these pages.
+- If a game starts storing, sending or sharing anything new, update its JSON, rebuild, and update the Play Data safety form **before** releasing that version. Change `updated` to the new effective date.
+- Every earlier version of every policy stays in this repo's public history, which each page links to.

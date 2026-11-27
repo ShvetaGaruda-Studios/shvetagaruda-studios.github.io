@@ -1,0 +1,32 @@
+# Rebuilds the site from src/ and fails if the committed pages don't match,
+# so a policy can never be edited by hand and drift away from its data file.
+name: Check site
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build
+        run: node src/build.mjs
+      - name: Generated pages match the data
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git diff --cached --stat
+            echo "::error::The pages are out of date. Run 'node src/build.mjs' and commit the result."
+            exit 1
+          fi
+      - name: No scripts or third-party requests
+        run: |
+          if grep -rIl --include=*.html --include=*.css -E '<script|<iframe|@import|https?://[^"]*\.(js|woff2?)' . ; then
+            echo "::error::Pages must stay script-free and load nothing from other sites."
+            exit 1
+          fi
