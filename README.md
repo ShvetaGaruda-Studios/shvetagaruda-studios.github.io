@@ -9,6 +9,8 @@ The site is plain HTML and CSS: no scripts, cookies, web fonts, analytics or thi
 | Studio home | https://shvetagaruda-studios.github.io/ |
 | Orbitots privacy policy | https://shvetagaruda-studios.github.io/orbitots/privacy/ |
 | Jarboree privacy policy | https://shvetagaruda-studios.github.io/jarboree/privacy/ |
+| Kai Po Che privacy policy | https://shvetagaruda-studios.github.io/kai-po-che/privacy/ |
+| AdMob seller file | https://shvetagaruda-studios.github.io/app-ads.txt |
 
 Pages publishes the `main` branch as it is: commit, push, and the site updates within a minute or two.
 
@@ -19,7 +21,7 @@ src/studio.json          studio name, owner, contact email, AdMob publisher ID (
 src/games/<slug>.json    the facts one game's policy states: what it stores, reset, backup, permissions, ads, purchases
 src/build.mjs            writes every page from those files (Node 22+, no packages)
 assets/base.css          shared layout
-assets/themes/<slug>.css one look per game (Orbitots: night sky; Jarboree: farm fair); studio.css for the home page
+assets/themes/<slug>.css one look per game (Orbitots: night sky; Jarboree: farm fair; Kai Po Che: festival dusk); studio.css for the home page
 ```
 
 The pages are **generated**: never edit `index.html` or `<slug>/privacy/index.html` by hand. Edit the JSON, then:
@@ -45,6 +47,8 @@ This works the same for a game made in Unity, Flutter or React Native: the page 
 1. In `src/games/<slug>.json`, set `"ads": { "network": "Google AdMob" }`. The generator then adds the full advertising text (child-directed requests, no personalized ads, no advertising ID, Families-certified sources only), adds the Internet permission, and changes the at-a-glance facts.
 2. In `src/studio.json`, set `"admobPublisherId": "pub-…"`. The generator writes `app-ads.txt` at the site root, where AdMob looks for it.
 3. Rebuild, commit and push **before** releasing the version with ads, and update the Play Data safety form and the "Contains ads" declaration at the same time.
+
+**A game for all ages with an age screen** also sets `"mixed": { "adultAge": 18 }`. Its policy then describes the age question, child treatment below that age, and personalized ads with consent for adults.
 
 The full checklist for the app side is in the studio-tools repo: `docs/ADMOB.md`.
 

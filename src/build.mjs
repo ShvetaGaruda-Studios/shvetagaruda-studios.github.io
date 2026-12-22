@@ -39,7 +39,44 @@ function check(g) {
     if (g[k] === undefined || g[k] === "") throw new Error(`${g.slug ?? "?"}: missing "${k}"`);
   if (!/^[a-z0-9-]+$/.test(g.slug)) throw new Error(`${g.slug}: slug must be lowercase letters, digits and hyphens`);
   if (!existsSync(join(root, "assets/themes", `${g.slug}.css`))) throw new Error(`${g.slug}: add assets/themes/${g.slug}.css`);
+  if (g.mixed && (!g.ads || !(g.mixed.adultAge >= 13))) throw new Error(`${g.slug}: "mixed" needs ads and an adultAge`);
   if (g.ads && !g.ads.network) throw new Error(`${g.slug}: ads.network is required when ads are on`);
+}
+
+// ---------- a game for all ages, with an age screen ("mixed" in its JSON) ----------
+// The default text is for games made only for children. These sections replace it where it would be wrong.
+function mixedSections(g, perms) {
+  const net = esc(g.ads.network), age = g.mixed.adultAge;
+  return {
+    device: ["Information kept on your device", `
+    <p>To remember progress, the game saves the following in ${esc(g.saveLocation)}, <strong>only on your device</strong>:</p>
+    ${ul(g.stored.map(esc))}
+    <p>We never receive any of it.</p>`],
+    collect: ["Information we collect", `
+    <p>We, the developer, do not collect or receive any personal information. There are no accounts, sign-ins, chat or photos, and the app never asks for a name, email or location.</p>
+    <p>When it is first opened, the app asks for the player's age. The answer decides only how ads are handled. The number itself is not saved or sent; the device keeps only the group: "child" (under ${age}) or "adult".</p>
+    <p>The ads service inside the app collects technical information to show ads; section 4 explains what.</p>
+    <p>Google Play gives developers anonymous, combined statistics, such as install counts and, from devices whose owners agreed to share usage and diagnostics with Google, crash and performance reports. We cannot identify anyone from them. Google handles them under the ${a(LINKS.googlePrivacy, "Google Privacy Policy")}.</p>`],
+    ads: ["Advertising", `
+    <p>${esc(g.name)} shows ads from <strong>${net}</strong>, a Google service. No ads are loaded before the age question is answered. For everyone, we ask only for ads rated for general audiences. Full-screen ads appear only between matches. Videos that give a reward play only when the player asks for one.</p>
+    <p><strong>Players under ${age}.</strong> Every ad request is marked as coming from a child. Under Google's rules for such requests, ads are not personalized or used for remarketing, and the Android advertising ID is not sent. Children are never asked for consent to personalized ads.</p>
+    <p><strong>Adults.</strong> Google may use the Android advertising ID and similar information to show personalized ads and measure them. In the European Economic Area, the UK and Switzerland, and wherever else the law requires it, the app asks for your choice first, and an "Ad choices" button in Settings lets you change it later. Anywhere, you can reset or delete the advertising ID in your phone's settings, under Google → Ads.</p>
+    <p>To deliver ads, measure them and prevent fraud, the Google Mobile Ads SDK automatically collects and shares with Google:</p>
+    ${ul(["the device's IP address, which can show an approximate location", "how the app and its ads are used, such as app launches, taps and video views", "diagnostic information, such as crash logs, launch time and energy use", "device identifiers: the advertising ID (adults only) and the app set ID"])}
+    <p>Google uses it under its own policies: the ${a(LINKS.googlePrivacy, "Google Privacy Policy")} and ${a(LINKS.googlePartners, "How Google uses information from apps that use its services")}.</p>`],
+    permissions: ["Permissions and internet access", `
+    <p>The app uses these Android permissions: ${esc(perms.join(", "))}. Vibration is for the feel of the kite line. The others belong to the ads service, which may also keep the phone awake briefly while it works. The game itself works offline.</p>
+    <p>It never asks for the camera, microphone, contacts, location, photos or files.</p>`],
+    sharing: ["Third parties and sharing", `
+    <p>We do not sell personal information, and we receive none that we could share. The third-party code that handles information in the app is Google's: the ${net} ads SDK described in section 4 and Google's consent form.</p>
+    <p>The app is distributed by Google Play, which handles downloads and updates under the ${a(LINKS.googlePrivacy, "Google Privacy Policy")}.</p>`],
+    gate: ["Links that leave the app", `
+    <p>Settings has one link of our own that leaves the app: ${esc(g.outsideLinks)}, which opens in the browser. Ads are links too: tapping one can open a web page or Google Play.</p>`],
+    children: ["Children's privacy", `
+    <p>${esc(g.name)} is for players of all ages, including children, and follows Google Play's ${a(LINKS.families, "Families policy")}. A neutral age screen, which gives no hint about which answer changes what, puts everyone under ${age} in the child group described in section 4.</p>
+    <p>We do not knowingly collect personal information from children under 13 (US COPPA) or under the age of digital consent in their country (for example under the GDPR, UK GDPR or India's Digital Personal Data Protection Act).</p>
+    <p>If a child chose the adult group by mistake, clear the app's storage in the phone's settings; the app then asks again. If you believe a child has given us personal information, for example by email, contact us and we will delete it.</p>`],
+  };
 }
 
 // ---------- one privacy policy ----------
@@ -132,6 +169,13 @@ function policy(g) {
   S.push(["contact", "Contact us", `
     <p>${esc(studio.name)}<br>${esc(studio.owner)}<br>Email: ${a("mailto:" + studio.email, studio.email)}</p>`]);
 
+  if (g.mixed) {
+    glance[0][1] = "None by us";
+    glance[2][1] = `Yes, rated for general audiences (${ads.network})`;
+    const own = mixedSections(g, perms);
+    for (const s of S) if (own[s[0]]) [s[1], s[2]] = own[s[0]];
+  }
+
   const others = games.filter(o => o.slug !== g.slug);
   return `<!doctype html>
 <html lang="en">
@@ -196,7 +240,7 @@ ${games.map(g => `<article class="game-card ${g.slug}">
 </div>
 <section class="part" id="privacy">
 <h2>Privacy</h2>
-<p>Our games are made for children and follow Google Play's ${a(LINKS.families, "Families policy")}. Each game has its own privacy policy, linked above, that says exactly what that game does with information.</p>
+<p>Our games are made for children and families, and follow Google Play's ${a(LINKS.families, "Families policy")}. Each game has its own privacy policy, linked above, that says exactly what that game does with information.</p>
 <p>This website uses no cookies, analytics, scripts or third-party content. It is hosted on GitHub Pages, which records visitors' IP addresses in its server logs for security (${a(LINKS.github, "GitHub Privacy Statement")}).</p>
 </section>
 <section class="part" id="contact">

@@ -1,0 +1,30 @@
+/* Kai Po Che: a festival evening. Purple sky, pink and orange sunset, paper kites and a gold line. Always dark, like dusk. */
+:root {
+  color-scheme: dark;
+  --bg: #1d1240;
+  --ink: #fff3e2;
+  --muted: #d9c3dd;
+  --link: #ffc65c;
+  --paper: #2f1d5e;
+  --gold: #ffb52e;
+  --pink: #ff5a8f;
+  --teal: #7cf0d0;
+}
+body { background: linear-gradient(180deg, #1d1240 0%, #4b2a7c 55%, #9c3f78 85%, #c65f55 100%) fixed; }
+.brand { margin: 10px 0 14px; padding-bottom: 14px; border-bottom: 4px solid var(--gold); border-radius: 0 0 60% 8% / 0 0 14px 4px; }
+.brand svg { display: none; }
+.wordmark { margin: 0; font-size: 46px; font-weight: 900; line-height: 1.1; text-shadow: 0 4px 0 #120a2e;
+  font-family: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; }
+.wordmark span:nth-child(4n+1) { color: var(--gold); }
+.wordmark span:nth-child(4n+2) { color: #ff8a2b; }
+.wordmark span:nth-child(4n+3) { color: var(--pink); }
+.wordmark span:nth-child(4n+4) { color: var(--teal); }
+h1, h2 { color: #fff; }
+h2 .num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; font-size: 14px; color: #2a1650;
+  background: linear-gradient(135deg, var(--gold) 50%, #ff8a2b 50%); clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%); }
+.glance li, .toc, section.part { background: var(--paper); border-radius: 14px; border-left: 5px solid var(--pink); }
+.glance li { border-left-color: var(--teal); }
+.glance .yes { border-left-color: var(--gold); }
+.toc { border-left-color: var(--gold); }
+.toc a { color: var(--ink); }
+footer { border-top: 2px solid var(--gold); }

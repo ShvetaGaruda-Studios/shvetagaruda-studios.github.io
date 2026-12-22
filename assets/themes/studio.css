@@ -18,6 +18,7 @@
 .game-card { border-top: 6px solid var(--line); }
 .game-card.orbitots { border-top-color: #3a2a85; }
 .game-card.jarboree { border-top-color: #ffc93c; }
+.game-card.kai-po-che { border-top-color: #e2306c; }
 .game-card h2 { margin-bottom: 6px; }
 .status { display: inline-block; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
 footer { border-top: 1px solid var(--line); }
