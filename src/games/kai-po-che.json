@@ -8,9 +8,10 @@
   "kind": "kite-fighting game",
   "audience": "players of all ages",
   "card": "Fly over festival rooftops, cross lines with rival kites and catch them as they fall. 60 missions in six cities.",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "stored": [
-    "the age group: \"child\" (under 18) or \"adult\". The number typed on the age screen is not saved",
+    "a player name: made up by the game, or typed by the player. It is optional and is only shown in the game on this device",
+    "the age group: \"child\" (under 18), \"adult\" or \"skipped\". The number typed on the age screen is not saved",
     "missions finished, stars, coins, best score, the daily streak and the daily gift",
     "the kites, lines and flyer owned and chosen",
     "counts such as matches played, kites cut and kites caught, and which lessons were already shown",
