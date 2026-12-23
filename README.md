@@ -10,6 +10,10 @@ The site is plain HTML and CSS: no scripts, cookies, web fonts, analytics or thi
 | Orbitots privacy policy | https://shvetagaruda-studios.github.io/orbitots/privacy/ |
 | Jarboree privacy policy | https://shvetagaruda-studios.github.io/jarboree/privacy/ |
 | Kai Po Che privacy policy | https://shvetagaruda-studios.github.io/kai-po-che/privacy/ |
+| Fletchloom privacy policy | https://shvetagaruda-studios.github.io/fletchloom/privacy/ |
+| Fletchloom terms | https://shvetagaruda-studios.github.io/fletchloom/terms/ |
+| Fletchloom support | https://shvetagaruda-studios.github.io/fletchloom/support/ |
+| Fletchloom data deletion | https://shvetagaruda-studios.github.io/fletchloom/delete-data/ |
 | AdMob seller file | https://shvetagaruda-studios.github.io/app-ads.txt |
 
 Pages publishes the `main` branch as it is: commit, push, and the site updates within a minute or two.
@@ -20,6 +24,7 @@ Pages publishes the `main` branch as it is: commit, push, and the site updates w
 src/studio.json          studio name, owner, contact email, AdMob publisher ID (empty = no ads anywhere)
 src/games/<slug>.json    the facts one game's policy states: what it stores, reset, backup, permissions, ads, purchases
 src/build.mjs            writes every page from those files (Node 22+, no packages)
+src/general.mjs          four pages for a "template": "general" game (13+, not made for children): Fletchloom
 assets/base.css          shared layout
 assets/themes/<slug>.css one look per game (Orbitots: night sky; Jarboree: farm fair; Kai Po Che: festival dusk); studio.css for the home page
 ```
@@ -33,6 +38,8 @@ node src/build.mjs
 Commit the JSON and the regenerated HTML together. A GitHub check (`.github/workflows/check.yml`) rebuilds the site on every push and fails if the committed HTML doesn't match the data.
 
 Every policy has the same 14 numbered sections, in the same order, worded for that game. The legal structure is shared on purpose: it covers everything Google Play asks a privacy policy to say (who the developer is, what is collected and shared, security, retention and deletion, children, contact). Each game's page keeps its own content and its own visual theme.
+
+Fletchloom is not made for children, so it uses `"template": "general"`: its privacy policy has the same 14 sections, plus terms, support and data deletion pages.
 
 ## Adding a game
 1. Add `src/games/<slug>.json` (copy an existing one, then rewrite every field for what this game really does; `order` sets its place on the home page).

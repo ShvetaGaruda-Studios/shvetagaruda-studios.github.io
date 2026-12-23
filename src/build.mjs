@@ -1,11 +1,13 @@
 // Builds the website from src/studio.json and src/games/*.json:
 //   index.html              the studio home page
 //   <slug>/privacy/index.html  one privacy policy per game (same legal structure, the game's own theme)
+//   <slug>/{terms,support,delete-data}/  also, for "template": "general" games (src/general.mjs)
 //   app-ads.txt             only when studio.admobPublisherId is set
 // usage: node src/build.mjs        (Node 22+, no packages). Commit the generated files; GitHub Pages serves them as they are.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { generalPages } from "./general.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const studio = JSON.parse(readFileSync(join(root, "src/studio.json"), "utf8"));
@@ -35,7 +37,9 @@ const wordmark = name => `<p class="wordmark" aria-label="${esc(name)}">${[...na
 const orbit = `<svg aria-hidden="true" width="58" height="40" viewBox="0 0 58 40"><g transform="rotate(-14 29 20)"><ellipse cx="29" cy="20" rx="26" ry="8" fill="none" stroke="#ffd84d" stroke-width="3"/><circle cx="5" cy="22" r="4.5" fill="#ff7eb6"/></g></svg>`;
 
 function check(g) {
-  for (const k of ["slug", "name", "platform", "packageId", "kind", "audience", "card", "updated", "stored", "saveLocation", "reset", "outsideLinks"])
+  const general = g.template === "general";
+  const own = general ? ["formerName", "minAge", "governingLaw"] : ["reset", "outsideLinks"];
+  for (const k of ["slug", "name", "platform", "packageId", "kind", "audience", "card", "updated", "stored", "saveLocation", ...own])
     if (g[k] === undefined || g[k] === "") throw new Error(`${g.slug ?? "?"}: missing "${k}"`);
   if (!/^[a-z0-9-]+$/.test(g.slug)) throw new Error(`${g.slug}: slug must be lowercase letters, digits and hyphens`);
   if (!existsSync(join(root, "assets/themes", `${g.slug}.css`))) throw new Error(`${g.slug}: add assets/themes/${g.slug}.css`);
@@ -176,7 +180,8 @@ function policy(g) {
     for (const s of S) if (own[s[0]]) [s[1], s[2]] = own[s[0]];
   }
 
-  const others = games.filter(o => o.slug !== g.slug);
+  // general-template games are not made for children, so the children's policies do not link to them
+  const others = games.filter(o => o.slug !== g.slug && o.template !== "general");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -235,12 +240,14 @@ ${games.map(g => `<article class="game-card ${g.slug}">
   <h2>${esc(g.name)}</h2>
   <p class="status">${g.playUrl ? a(g.playUrl, "Get it on Google Play") : `Coming soon to Google Play`}</p>
   <p>${esc(g.card)}</p>
-  <p>${a(`${g.slug}/privacy/`, `${g.name} privacy policy`)}</p>
+  <p>${g.template === "general"
+    ? [["privacy", "privacy policy"], ["terms", "terms"], ["support", "support"], ["delete-data", "delete data"]].map(([d, t]) => a(`${g.slug}/${d}/`, `${g.name} ${t}`)).join(" · ")
+    : a(`${g.slug}/privacy/`, `${g.name} privacy policy`)}</p>
 </article>`).join("\n")}
 </div>
 <section class="part" id="privacy">
 <h2>Privacy</h2>
-<p>Our games are made for children and families, and follow Google Play's ${a(LINKS.families, "Families policy")}. Each game has its own privacy policy, linked above, that says exactly what that game does with information.</p>
+<p>Most of our games are made for children and families, and follow Google Play's ${a(LINKS.families, "Families policy")}. Fletchloom is for players aged 13 and over. Each game has its own privacy policy, linked above, that says exactly what that game does with information.</p>
 <p>This website uses no cookies, analytics, scripts or third-party content. It is hosted on GitHub Pages, which records visitors' IP addresses in its server logs for security (${a(LINKS.github, "GitHub Privacy Statement")}).</p>
 </section>
 <section class="part" id="contact">
@@ -256,7 +263,11 @@ ${games.map(g => `<article class="game-card ${g.slug}">
 // ---------- write ----------
 const out = (rel, text) => { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); console.log("wrote", rel); };
 games.forEach(check);
-for (const g of games) out(`${g.slug}/privacy/index.html`, policy(g));
+for (const g of games) {
+  if (g.template !== "general") { out(`${g.slug}/privacy/index.html`, policy(g)); continue; }
+  const pages = generalPages(g, { studio, LINKS, esc, a, ul, longDate });
+  for (const [dir, html] of Object.entries(pages)) out(`${g.slug}/${dir}/index.html`, html);
+}
 out("index.html", home());
 if (studio.admobPublisherId) {
   if (!/^pub-\d{16}$/.test(studio.admobPublisherId)) throw new Error("admobPublisherId looks like pub-0000000000000000");

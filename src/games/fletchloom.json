@@ -1,0 +1,24 @@
+{
+  "slug": "fletchloom",
+  "template": "general",
+  "name": "Fletchloom",
+  "formerName": "Arrow Escape",
+  "order": 4,
+  "platform": "Android",
+  "packageId": "com.arrowescape.com",
+  "playUrl": "https://play.google.com/store/apps/details?id=com.arrowescape.com",
+  "kind": "arrow puzzle game",
+  "audience": "a general audience aged 13 and over",
+  "minAge": 13,
+  "card": "A calm arrow puzzle for players 13 and over. The new name of Arrow Escape.",
+  "updated": "2026-12-23",
+  "stored": [
+    "game progress: levels, stars, scores, times and daily puzzles",
+    "coins, hints, power-ups, skins, trophies, your streak and achievements",
+    "your settings",
+    "the display name and avatar colour you choose",
+    "a random player ID"
+  ],
+  "saveLocation": "the app's own private storage",
+  "governingLaw": "India"
+}

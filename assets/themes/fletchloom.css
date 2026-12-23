@@ -1,0 +1,23 @@
+/* Fletchloom: threads of colour on paper. Teal and indigo header, gold trim. */
+:root {
+  color-scheme: light;
+  --bg: #FAF7F1;
+  --ink: #1B1D2A;
+  --muted: #555869;
+  --link: #0B7A75;
+  --card: #ffffff;
+  --line: #e8e1d3;
+  --gold: #F2B84B;
+}
+.brand { margin: 0 0 18px; padding: 26px 22px; border-radius: 18px; border-bottom: 5px solid var(--gold);
+  background: linear-gradient(135deg, #0E7C7B, #1E2352); }
+.wordmark { margin: 0; font-size: 42px; font-weight: 800; line-height: 1.15; color: #ffffff; overflow-wrap: anywhere; }
+.wordmark span { color: var(--gold); }
+h2 .num { display: inline-block; margin-right: 10px; color: var(--link); }
+h3 { font-size: 18px; line-height: 1.35; margin: 16px 0 4px; }
+.glance li, .toc, section.part { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.glance .yes { border-top: 3px solid var(--gold); }
+.pages { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 18px; }
+code { overflow-wrap: anywhere; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+footer { border-top: 2px solid var(--gold); }
